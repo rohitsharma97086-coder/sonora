@@ -11,10 +11,45 @@ so it works from a GitHub Pages project subpath such as `/sonora/`.
 | --- | --- |
 | `index.html` | App shell and all views |
 | `styles.css` | Dark premium design system, iPhone safe-area, responsive layout |
-| `app.js` | Catalogue, player, playlists, favourites, persistence, install prompt |
+| `catalogue.js` | Scalable catalogue database: 121 entries across 13 categories, featured playlists |
+| `csv.js` | CSV import/export + validation for licensed-track imports |
+| `app.js` | Player, search/filters, playlists, favourites, admin import UI, persistence, install prompt |
 | `manifest.webmanifest` | PWA manifest (standalone, relative `start_url`/`scope`) |
 | `sw.js` | Service worker — offline app shell (cache-first, versioned) |
 | `icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App icons |
+
+## Catalogue: playable vs demo entries
+
+The catalogue holds **121 entries** across Hindi, Bollywood, Punjabi, English, International,
+Pop, Hip-Hop, Romantic, Sad Songs, Lo-Fi, Classical, Instrumental and Devotional. Each entry has
+title, artist, album, genre/category, language, artwork hue, mood, release date, plays score,
+licence, source and attribution fields.
+
+- **Playable (58 tracks):** only verified, legal royalty-free audio — SoundHelix example songs and
+  Kevin MacLeod (incompetech.com) CC BY 4.0 tracks. Badged “▶ Playable”.
+- **Catalogue demo (63 entries):** sample/demo metadata only (invented demo titles/artists),
+  badged **“Catalogue demo — licence pending”**. They have **no audio URL** and cannot play.
+  Bollywood/Punjabi/Hindi-vocal categories are discovery/catalogue sections until properly
+  licensed audio is imported. No copyrighted commercial music is included or implied playable.
+
+Search covers song, artist, album, language and genre, with category chips and a
+“Playable only” toggle. Home shows Trending (plays), Recently released (release date) and
+featured playlists per category; playlist Play queues playable tracks only.
+
+## Admin import (licensed tracks only)
+
+Library → **Open admin import** (or Admin in the desktop sidebar). Only import tracks you hold
+a licence for.
+
+- **CSV import:** file upload or paste, with preview + per-row errors before confirming.
+  Columns: `title,artist,album,genre,language,audioUrl,licence,source,attribution,releaseDate,artworkHue`.
+  Title/artist are required; genre must be one of the 13 categories; an `audioUrl` must be
+  `https://` and then licence + source are required. Rows without `audioUrl` import as
+  metadata-only catalogue entries.
+- **Template / export:** download a CSV template, or export the current catalogue as CSV.
+- **Manual form:** same fields, including licensing/source attribution.
+- Imported tracks persist in `localStorage`, play immediately if licensed audio was supplied,
+  and can be deleted from the Imported tracks list.
 
 ## Audio credit
 
@@ -25,7 +60,8 @@ Track titles and artist names for those are **fictional demo names** mapped onto
 example songs.
 
 The **Hindi** section (Indore, Dhaka, Balzan Groove, Himalayan Atmosphere, Desert City,
-East of Tunesia, Eastern Thought, Mystery Bazaar) is by
+East of Tunesia, Eastern Thought, Mystery Bazaar) and the additional Pop / Hip-Hop / Classical /
+Romantic / Sad / Lo-Fi / Devotional / Instrumental / International playable tracks are by
 [Kevin MacLeod](https://incompetech.com/music/royalty-free/) (incompetech.com), licensed
 under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
 These are Indian/world-flavoured instrumental pieces — no Bollywood or copyrighted songs.
@@ -57,5 +93,5 @@ install icon in the address bar).
 
 - Favourites, playlists, volume, shuffle/repeat and the last track + position are stored in
   `localStorage` on the device — no account, no server.
-- To ship an update, bump the cache name in `sw.js` (e.g. `sonora-shell-v3`) so installed
+- To ship an update, bump the cache name in `sw.js` (currently `sonora-shell-v3`) so installed
   copies pick up the new shell.

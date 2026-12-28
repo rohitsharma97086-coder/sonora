@@ -1,11 +1,13 @@
 "use strict";
 /* SONORA offline app shell. Relative paths only — works from any subpath (e.g. /sonora/). */
-const CACHE = "sonora-shell-v2";
+const CACHE = "sonora-shell-v3";
 const SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./catalogue.js",
+  "./csv.js",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-192.png",

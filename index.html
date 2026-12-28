@@ -27,9 +27,10 @@
       <button class="nav-btn" data-view="explore" aria-label="Explore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.7 6.3-2 5-5 2 2-5z"/></svg>Explore</button>
       <button class="nav-btn" data-view="search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.4-1.4-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>Search</button>
       <button class="nav-btn" data-view="library" aria-label="Library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h3v18H4zM9.5 3h3v18h-3zM17.6 3.6l2.9.8-4.6 17.4-2.9-.8z"/></svg>Library</button>
+      <button class="nav-btn" data-view="admin" aria-label="Admin import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5v3l-9 5-9-5z"/></svg>Admin</button>
     </nav>
     <button id="installBtnSide" class="install-btn" type="button">Install app</button>
-    <p class="side-credits">Demo audio: SoundHelix examples.<br>Hindi tracks: Kevin MacLeod (incompetech.com), CC BY 4.0.</p>
+    <p class="side-credits">Playable audio: SoundHelix examples + Kevin MacLeod (incompetech.com), CC BY 4.0.<br>Catalogue demo entries are metadata only — licence pending.</p>
   </aside>
 
   <div class="content">
@@ -43,18 +44,30 @@
       <!-- HOME -->
       <section id="view-home" class="view is-active" aria-label="Home">
         <h1 id="greeting" class="greeting">Good evening</h1>
-        <p class="sub">Royalty-free demo tracks, ready to play.</p>
+        <p class="sub" id="catalogueStats">Music discovery catalogue — playable royalty-free tracks plus clearly marked demo entries.</p>
         <div id="hero" class="hero"></div>
         <div id="recentWrap" class="row-wrap" hidden>
           <h2 class="row-title">Recently played</h2>
           <div id="recentRow" class="card-row"></div>
         </div>
         <div class="row-wrap">
+          <h2 class="row-title">Trending</h2>
+          <div id="trendingList" class="track-list"></div>
+        </div>
+        <div class="row-wrap">
+          <h2 class="row-title">Recently released</h2>
+          <div id="newList" class="track-list"></div>
+        </div>
+        <div class="row-wrap">
+          <h2 class="row-title">Featured playlists</h2>
+          <div id="featuredRow" class="card-row"></div>
+        </div>
+        <div class="row-wrap">
           <h2 class="row-title">Made for you</h2>
           <div id="madeRow" class="card-row"></div>
         </div>
         <div class="row-wrap">
-          <h2 class="row-title">Top demo tracks</h2>
+          <h2 class="row-title">Top playable tracks</h2>
           <div id="homeList" class="track-list"></div>
         </div>
       </section>
@@ -62,7 +75,8 @@
       <!-- EXPLORE -->
       <section id="view-explore" class="view" aria-label="Explore">
         <h1 class="greeting">Explore</h1>
-        <p class="sub">Pick a mood, press play.</p>
+        <p class="sub">13 categories. Playable tracks are marked; catalogue demo entries are metadata only.</p>
+        <div id="exploreChips" class="chip-row" role="group" aria-label="Category filters"></div>
         <div id="genreGrid" class="genre-grid"></div>
         <div class="row-wrap">
           <h2 class="row-title"><span id="exploreLabel">All tracks</span>
@@ -76,13 +90,14 @@
         <h1 class="greeting">Search</h1>
         <div class="search-box">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.4-1.4-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
-          <input id="searchInput" type="search" placeholder="Search title, artist, genre or mood" aria-label="Search tracks" autocomplete="off">
+          <input id="searchInput" type="search" placeholder="Search song, artist, album, language or genre" aria-label="Search tracks" autocomplete="off">
           <button id="searchClear" class="icon-btn" type="button" aria-label="Clear search" hidden>&times;</button>
         </div>
+        <div id="searchChips" class="chip-row" role="group" aria-label="Search category filters"></div>
         <div id="searchResults" class="track-list"></div>
         <div id="searchEmpty" class="empty" hidden>
           <div class="empty-art" aria-hidden="true">♪</div>
-          <p>No tracks found.</p><p class="sub">Try a title, artist, genre or mood.</p>
+          <p>No tracks found.</p><p class="sub">Try a song, artist, album, language or genre.</p>
         </div>
       </section>
 
@@ -106,12 +121,65 @@
             <p>No playlists yet.</p><p class="sub">Create one and add tracks from any track menu.</p>
           </div>
         </div>
+        <div class="row-wrap">
+          <h2 class="row-title">Catalogue admin</h2>
+          <p class="sub">Import properly licensed tracks by CSV or form. Only import audio you hold a licence for.</p>
+          <button id="openAdminBtn" class="chip-btn primary" type="button">Open admin import</button>
+        </div>
         <p class="credits">About SONORA — a demo music web app. Audio: royalty-free example songs from
           <a href="https://www.soundhelix.com/audio-examples" target="_blank" rel="noopener">SoundHelix</a>
           (fictional demo titles). Hindi tracks — Indore, Dhaka, Balzan Groove, Himalayan Atmosphere,
           Desert City, East of Tunesia, Eastern Thought, Mystery Bazaar — by
           <a href="https://incompetech.com/music/royalty-free/" target="_blank" rel="noopener">Kevin MacLeod (incompetech.com)</a>,
-          licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a>.</p>
+          licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a>.
+          Additional playable tracks by Kevin MacLeod (incompetech.com), CC BY 4.0, are credited per-track in the track info sheet.
+          Entries badged “Catalogue demo — licence pending” are sample metadata only: no audio is licensed for them and they cannot play.</p>
+      </section>
+
+      <!-- ADMIN -->
+      <section id="view-admin" class="view" aria-label="Admin import">
+        <h1 class="greeting">Catalogue Admin</h1>
+        <p class="sub">Import only tracks you hold a licence for. Every playable import needs an https audio URL plus licence and source attribution.</p>
+        <div class="admin-card">
+          <h2 class="row-title">CSV import</h2>
+          <p class="sub">Columns: title, artist, album, genre, language, audioUrl, licence, source, attribution, releaseDate, artworkHue</p>
+          <div class="admin-actions">
+            <button id="csvTemplateBtn" class="chip-btn" type="button">Download CSV template</button>
+            <button id="csvExportBtn" class="chip-btn" type="button">Export catalogue CSV</button>
+            <label class="chip-btn file-label" for="csvFile">Choose CSV file</label>
+            <input id="csvFile" type="file" accept=".csv,text/csv" hidden>
+          </div>
+          <label class="field-label" for="csvText">Or paste CSV</label>
+          <textarea id="csvText" class="admin-textarea" rows="6" placeholder="title,artist,album,genre,language,audioUrl,licence,source,attribution,releaseDate,artworkHue"></textarea>
+          <div class="admin-actions">
+            <button id="csvPreviewBtn" class="chip-btn primary" type="button">Preview import</button>
+            <button id="csvImportBtn" class="chip-btn primary" type="button" hidden>Confirm import</button>
+          </div>
+          <div id="csvPreview" class="csv-preview" aria-live="polite"></div>
+        </div>
+        <div class="admin-card">
+          <h2 class="row-title">Add licensed track</h2>
+          <form id="adminForm" class="admin-form">
+            <label>Title<input name="title" required maxlength="120"></label>
+            <label>Artist<input name="artist" required maxlength="120"></label>
+            <label>Album<input name="album" maxlength="120"></label>
+            <label>Genre<select name="genre" id="adminGenre"></select></label>
+            <label>Language<input name="language" maxlength="60" placeholder="Hindi"></label>
+            <label>Audio URL (https)<input name="audioUrl" type="url" placeholder="https://…/track.mp3"></label>
+            <label>Licence<input name="licence" maxlength="160" placeholder="CC BY 4.0 / direct licence"></label>
+            <label>Source<input name="source" maxlength="200" placeholder="Licensor / source URL"></label>
+            <label>Attribution<input name="attribution" maxlength="240" placeholder="Required credit line"></label>
+            <label>Release date<input name="releaseDate" type="date"></label>
+            <label>Artwork hue (0–360)<input name="artworkHue" type="number" min="0" max="360" value="145"></label>
+            <button class="chip-btn primary" type="submit">Add track</button>
+          </form>
+        </div>
+        <div class="row-wrap">
+          <h2 class="row-title">Imported tracks</h2>
+          <div id="importedList" class="track-list"></div>
+          <div id="importedEmpty" class="empty"><div class="empty-art" aria-hidden="true">＋</div>
+          <p>No imported tracks yet.</p><p class="sub">Imported licensed tracks appear here and across SONORA.</p></div>
+        </div>
       </section>
 
       <!-- PLAYLIST DETAIL -->
@@ -206,6 +274,8 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <audio id="audio" preload="metadata"></audio>
+<script src="catalogue.js"></script>
+<script src="csv.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

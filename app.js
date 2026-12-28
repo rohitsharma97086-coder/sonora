@@ -1,72 +1,47 @@
 "use strict";
-/* SONORA — static PWA music player. Demo audio: SoundHelix example songs
-   (fictional demo titles) + Hindi section by Kevin MacLeod (incompetech.com),
-   licensed under Creative Commons Attribution 4.0:
-   https://creativecommons.org/licenses/by/4.0/ */
-const AUDIO_BASE = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-";
-const TRACKS = [
-  { id: "t1",  n: 1,  title: "Neon Skyline",     artist: "Vector Hearts",  genre: "Electronic", mood: "Night Drive", hue: 145 },
-  { id: "t2",  n: 2,  title: "Monsoon Morning",  artist: "Aria Vale",      genre: "Chill",      mood: "Calm",        hue: 190 },
-  { id: "t3",  n: 3,  title: "Golden Hour Run",  artist: "The Northline",  genre: "Pop",        mood: "Energy",      hue: 38 },
-  { id: "t4",  n: 4,  title: "Deep Focus Flow",  artist: "Kite & Co.",     genre: "Focus",      mood: "Study",       hue: 220 },
-  { id: "t5",  n: 5,  title: "Midnight Circuit", artist: "Pulse Theory",   genre: "Electronic", mood: "Workout",     hue: 265 },
-  { id: "t6",  n: 6,  title: "Paper Planes",     artist: "June Harbor",    genre: "Pop",        mood: "Happy",       hue: 330 },
-  { id: "t7",  n: 7,  title: "Slow Tide",        artist: "Marina Sol",     genre: "Chill",      mood: "Calm",        hue: 175 },
-  { id: "t8",  n: 8,  title: "Iron & Oxygen",    artist: "Forge Club",     genre: "Workout",    mood: "Energy",      hue: 12 },
-  { id: "t9",  n: 9,  title: "City Rain",        artist: "Noir Avenue",    genre: "Night",      mood: "Night Drive", hue: 245 },
-  { id: "t10", n: 10, title: "Library Light",    artist: "The Quiet Desk", genre: "Focus",      mood: "Study",       hue: 95 },
-  { id: "t11", n: 11, title: "Solar Bloom",      artist: "Aria Vale",      genre: "Pop",        mood: "Happy",       hue: 52 },
-  { id: "t12", n: 12, title: "Afterglow Drive",  artist: "Vector Hearts",  genre: "Night",      mood: "Night Drive", hue: 290 },
-  { id: "t13", n: 13, title: "Heartbeat City",   artist: "Pulse Theory",   genre: "Workout",    mood: "Energy",      hue: 355 },
-  { id: "t14", n: 14, title: "Fern & Fog",       artist: "Marina Sol",     genre: "Chill",      mood: "Calm",        hue: 130 },
-  { id: "t15", n: 15, title: "Blueprint Mind",   artist: "Kite & Co.",     genre: "Focus",      mood: "Study",       hue: 205 },
-  { id: "t16", n: 16, title: "Encore Lights",    artist: "The Northline",  genre: "Electronic", mood: "Energy",      hue: 160 },
-  /* Hindi / Indian section — real titles, Kevin MacLeod (incompetech.com), CC BY 4.0 */
-  { id: "h1", title: "Indore",                artist: "Kevin MacLeod", genre: "Hindi", mood: "Desi Groove",    hue: 28,  url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Indore.mp3" },
-  { id: "h2", title: "Dhaka",                 artist: "Kevin MacLeod", genre: "Hindi", mood: "Sufi Evening",   hue: 160, url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dhaka.mp3" },
-  { id: "h3", title: "Balzan Groove",         artist: "Kevin MacLeod", genre: "Hindi", mood: "Desi Groove",    hue: 340, url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Balzan%20Groove.mp3" },
-  { id: "h4", title: "Himalayan Atmosphere",  artist: "Kevin MacLeod", genre: "Hindi", mood: "Calm",           hue: 200, url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Himalayan%20Atmosphere.mp3" },
-  { id: "h5", title: "Desert City",           artist: "Kevin MacLeod", genre: "Hindi", mood: "Night Drive",    hue: 42,  url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Desert%20City.mp3" },
-  { id: "h6", title: "East of Tunesia",       artist: "Kevin MacLeod", genre: "Hindi", mood: "Sufi Evening",   hue: 275, url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/East%20of%20Tunesia.mp3" },
-  { id: "h7", title: "Eastern Thought",       artist: "Kevin MacLeod", genre: "Hindi", mood: "Study",          hue: 120, url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Eastern%20Thought.mp3" },
-  { id: "h8", title: "Mystery Bazaar",        artist: "Kevin MacLeod", genre: "Hindi", mood: "Happy",          hue: 18,  url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Mystery%20Bazaar.mp3" }
-];
-const CURATED = [
-  { id: "c-hindi", name: "Hindi Vibes",    desc: "Indian-flavoured instrumental picks",  hue: 28,  tracks: ["h1", "h2", "h3", "h4", "h5", "h6", "h7", "h8"] },
-  { id: "c-neon",  name: "Neon Nights",    desc: "Night-drive electronic & moody picks", hue: 265, tracks: ["t1", "t9", "t12", "t5", "t16"] },
-  { id: "c-focus", name: "Morning Focus",  desc: "Calm tracks to study and work to",     hue: 200, tracks: ["t4", "t10", "t15", "t2", "t7"] },
-  { id: "c-energy",name: "Energy Boost",   desc: "High-tempo workout fuel",              hue: 18,  tracks: ["t8", "t13", "t3", "t5", "t11"] },
-  { id: "c-chill", name: "Chill Evenings", desc: "Slow down, breathe out",               hue: 160, tracks: ["t7", "t14", "t2", "t6", "t9"] }
-];
-const byId = (id) => TRACKS.find((t) => t.id === id);
-const audioUrl = (t) => t.url || (AUDIO_BASE + t.n + ".mp3");
+/* SONORA — music discovery platform. Playable audio is verified royalty-free only
+   (SoundHelix examples; Kevin MacLeod CC BY 4.0). Catalogue demo entries are
+   sample metadata only, licence pending, and never enter the playback queue. */
+const CATALOGUE = window.SONORA_CATALOGUE || { categories: [], tracks: [], playlists: [] };
+const CATEGORIES = CATALOGUE.categories;
+const BASE_TRACKS = CATALOGUE.tracks;
+const CURATED = CATALOGUE.playlists;
+let importedTracks = [];
+const allTracks = () => BASE_TRACKS.concat(importedTracks);
+const byId = (id) => allTracks().find((t) => t.id === id);
+const isPlayable = (t) => !!(t && t.playable && t.audioUrl);
+const audioUrl = (t) => t.audioUrl;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 /* ---------- persistent state ---------- */
 const KEY = "sonora:v1";
-const defaults = { favs: [], playlists: [], recent: [], volume: 0.8, shuffle: false, repeat: "off", last: null };
+const defaults = { favs: [], playlists: [], recent: [], imported: [], volume: 0.8, shuffle: false, repeat: "off", last: null };
 let state = load();
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return { ...defaults };
     const p = JSON.parse(raw);
+    importedTracks = Array.isArray(p.imported) ? p.imported.filter((t) => t && t.id && t.title && t.artist)
+      .map((t) => ({ ...t, hue: t.hue != null ? t.hue : (t.artworkHue || 145),
+        playable: !!(t.playable && t.audioUrl) })) : [];
     return {
       favs: Array.isArray(p.favs) ? p.favs.filter(byId) : [],
       playlists: Array.isArray(p.playlists) ? p.playlists.filter((x) => x && x.id && x.name)
         .map((x) => ({ id: String(x.id), name: String(x.name), tracks: (x.tracks || []).filter(byId) })) : [],
       recent: Array.isArray(p.recent) ? p.recent.filter(byId) : [],
+      imported: importedTracks,
       volume: typeof p.volume === "number" ? Math.min(1, Math.max(0, p.volume)) : 0.8,
       shuffle: !!p.shuffle,
       repeat: ["off", "all", "one"].includes(p.repeat) ? p.repeat : "off",
-      last: p.last && byId(p.last.trackId) ? p.last : null
+      last: p.last && isPlayable(byId(p.last.trackId)) ? p.last : null
     };
   } catch (e) { return { ...defaults }; }
 }
 let saveTimer = 0;
 function save(now) {
-  const write = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage full/blocked */ } };
+  const write = () => { state.imported = importedTracks; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage full/blocked */ } };
   if (now) { clearTimeout(saveTimer); write(); return; }
   clearTimeout(saveTimer); saveTimer = setTimeout(write, 400);
 }
@@ -101,7 +76,9 @@ function toast(msg) {
 
 function playTrack(id, queueIds) {
   const t = byId(id); if (!t) return;
-  queue = (queueIds && queueIds.length ? queueIds : TRACKS.map((x) => x.id)).filter(byId);
+  if (!isPlayable(t)) { toast("Catalogue demo — licence pending. This entry cannot play yet."); openTrackInfo(t); return; }
+  queue = (queueIds && queueIds.length ? queueIds : allTracks().map((x) => x.id))
+    .filter((x) => isPlayable(byId(x)));
   queueIndex = queue.indexOf(id);
   if (queueIndex < 0) { queue = [id]; queueIndex = 0; }
   loadTrack(id, 0, true);
@@ -131,7 +108,7 @@ function persistLast(position) {
   save();
 }
 function togglePlay() {
-  if (!currentId) { playTrack(TRACKS[0].id); return; }
+  if (!currentId) { const f = allTracks().find(isPlayable); if (f) playTrack(f.id); return; }
   if (audio.paused) { intendedPlay = true; audio.play().catch(() => toast("Tap play again to start audio")); }
   else { intendedPlay = false; audio.pause(); }
 }
@@ -226,7 +203,7 @@ function updateMediaSession(t) {
   if (!("mediaSession" in navigator)) return;
   try {
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: t.title, artist: t.artist, album: "SONORA Demo",
+      title: t.title, artist: t.artist, album: t.album || "SONORA",
       artwork: [{ src: new URL("icon-512.png", location.href).href, sizes: "512x512", type: "image/png" }]
     });
     navigator.mediaSession.setActionHandler("play", () => audio.play().catch(() => {}));
@@ -238,26 +215,53 @@ function updateMediaSession(t) {
 }
 
 /* ---------- rendering ---------- */
+function badgeHTML(t) {
+  return isPlayable(t)
+    ? '<span class="badge playable">▶ Playable</span>'
+    : '<span class="badge demo">Catalogue demo — licence pending</span>';
+}
 function trackRow(t, listIds, opts) {
   opts = opts || {};
   const row = document.createElement("div");
-  row.className = "track" + (t.id === currentId ? " is-playing" : "");
+  row.className = "track" + (t.id === currentId ? " is-playing" : "") + (isPlayable(t) ? "" : " is-demo");
   row.dataset.trackId = t.id;
   row.innerHTML =
-    '<button class="track-main" type="button" style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left;min-height:48px" aria-label="Play ' + esc(t.title) + ' by ' + esc(t.artist) + '">' +
+    '<button class="track-main" type="button" style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left;min-height:48px" aria-label="' +
+      (isPlayable(t) ? "Play " : "View catalogue demo ") + esc(t.title) + ' by ' + esc(t.artist) + '">' +
       coverHTML(t) +
-      '<span class="track-meta"><span class="track-title">' + esc(t.title) + '</span>' +
-      '<span class="track-sub" style="display:block">' + esc(t.artist) + " · " + esc(t.genre) + " · " + esc(t.mood) + "</span></span>" +
+      '<span class="track-meta"><span class="track-title">' + esc(t.title) + badgeHTML(t) + '</span>' +
+      '<span class="track-sub" style="display:block">' + esc(t.artist) + " · " + esc(t.album || "") + " · " +
+      esc(t.genre) + " · " + esc(t.language || "") + "</span></span>" +
       '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>' +
     '<button class="icon-btn fav-btn' + (isFav(t.id) ? " is-fav" : "") + '" type="button" aria-label="Favourite ' + esc(t.title) + '" aria-pressed="' + isFav(t.id) + '">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9C.4 8.9 2.2 5 5.8 5c2 0 3.4 1.1 4.2 2.4h4C14.8 6.1 16.2 5 18.2 5c3.6 0 5.4 3.9 3.8 7-2.5 4.4-10 9-10 9z" transform="scale(.92) translate(1 .5)"/></svg></button>' +
     '<button class="icon-btn menu-btn" type="button" aria-label="More options for ' + esc(t.title) + '">⋯</button>';
   row.querySelector(".track-main").addEventListener("click", () => {
+    if (!isPlayable(t)) { openTrackInfo(t); return; }
     if (t.id === currentId) togglePlay(); else playTrack(t.id, listIds);
   });
   row.querySelector(".fav-btn").addEventListener("click", () => toggleFav(t.id));
   row.querySelector(".menu-btn").addEventListener("click", () => openTrackMenu(t, opts));
   return row;
+}
+function openTrackInfo(t) {
+  openSheet(t.title, (body) => {
+    const div = document.createElement("div");
+    div.className = "info-lines";
+    div.innerHTML =
+      "<b>" + esc(t.artist) + "</b> · " + esc(t.album || "—") + "<br>" +
+      esc(t.genre) + " · " + esc(t.language || "—") + " · " + esc(t.mood || "") + "<br>" +
+      "Released: " + esc(t.releaseDate || "—") + " · Plays: " + Number(t.plays || 0).toLocaleString("en-IN") + "<br>" +
+      (isPlayable(t)
+        ? "<b>Playable — licensed royalty-free audio.</b><br>Licence: " + esc(t.licence || "—") +
+          "<br>Source: " + esc(t.source || "—") + "<br>Attribution: " + esc(t.attribution || "—")
+        : "<b>Catalogue demo — licence pending.</b><br>This is sample metadata only. No audio is licensed for this entry, so it cannot play. " +
+          "Licence: " + esc(t.licence || "—") + "<br>Source: " + esc(t.source || "—"));
+    body.appendChild(div);
+    if (isPlayable(t)) body.appendChild(sheetItem("▶  Play", () => { closeSheet(); playTrack(t.id); }));
+    body.appendChild(sheetItem(isFav(t.id) ? "♥  Remove from favourites" : "♡  Add to favourites",
+      () => { closeSheet(); toggleFav(t.id); }));
+  });
 }
 function renderList(el, ids, opts) {
   el.innerHTML = "";
@@ -308,34 +312,61 @@ function renderRecent() {
     row.appendChild(card);
   });
 }
-let exploreFilter = null;
+let exploreFilter = null, explorePlayableOnly = false;
+let searchFilter = null, searchPlayableOnly = false;
+function renderChips(el, active, playableOnly, onPick, onToggle) {
+  el.innerHTML = "";
+  const mk = (label, val) => {
+    const b = document.createElement("button");
+    b.className = "filter-chip" + (active === val ? " is-active" : ""); b.type = "button";
+    b.textContent = label; b.setAttribute("aria-pressed", active === val ? "true" : "false");
+    b.addEventListener("click", () => onPick(val));
+    el.appendChild(b);
+  };
+  mk("All", null);
+  CATEGORIES.forEach((c) => mk(c, c));
+  const t = document.createElement("button");
+  t.className = "filter-chip" + (playableOnly ? " is-active" : ""); t.type = "button";
+  t.textContent = "▶ Playable only"; t.setAttribute("aria-pressed", playableOnly ? "true" : "false");
+  t.addEventListener("click", onToggle);
+  el.appendChild(t);
+}
 function renderExplore() {
+  renderChips($("exploreChips"), exploreFilter, explorePlayableOnly,
+    (v) => { exploreFilter = v; renderExplore(); },
+    () => { explorePlayableOnly = !explorePlayableOnly; renderExplore(); });
   const grid = $("genreGrid"); grid.innerHTML = "";
-  const genres = [...new Set(TRACKS.map((t) => t.genre))];
-  genres.forEach((g, i) => {
-    const count = TRACKS.filter((t) => t.genre === g).length;
-    const hue = [145, 190, 38, 220, 265, 330][i % 6];
+  CATEGORIES.forEach((g, i) => {
+    const inCat = allTracks().filter((t) => t.genre === g);
+    const playable = inCat.filter(isPlayable).length;
+    const hue = [145, 350, 38, 220, 265, 330, 280, 355, 245, 185, 200, 95, 140][i % 13];
     const b = document.createElement("button");
     b.className = "genre-card"; b.type = "button";
     b.style.background = "linear-gradient(135deg,hsl(" + hue + ",70%,38%),hsl(" + ((hue + 50) % 360) + ",75%,22%))";
-    b.innerHTML = esc(g) + "<small>" + count + " tracks</small>";
+    b.innerHTML = esc(g) + "<small>" + inCat.length + " entries · " + playable + " playable</small>";
     b.setAttribute("aria-label", "Show " + g + " tracks");
-    b.addEventListener("click", () => { exploreFilter = g; renderExploreList(); $("exploreList").scrollIntoView({ behavior: "smooth" }); });
+    b.addEventListener("click", () => { exploreFilter = g; renderExplore(); $("exploreList").scrollIntoView({ behavior: "smooth" }); });
     grid.appendChild(b);
   });
   renderExploreList();
 }
 function renderExploreList() {
-  const ids = TRACKS.filter((t) => !exploreFilter || t.genre === exploreFilter).map((t) => t.id);
-  $("exploreLabel").textContent = exploreFilter ? exploreFilter : "All tracks";
-  $("exploreClear").hidden = !exploreFilter;
+  const ids = allTracks().filter((t) =>
+    (!exploreFilter || t.genre === exploreFilter) && (!explorePlayableOnly || isPlayable(t))).map((t) => t.id);
+  $("exploreLabel").textContent = (exploreFilter || "All categories") + " · " + ids.length + " entries";
+  $("exploreClear").hidden = !exploreFilter && !explorePlayableOnly;
   renderList($("exploreList"), ids);
 }
 function renderSearch(q) {
+  renderChips($("searchChips"), searchFilter, searchPlayableOnly,
+    (v) => { searchFilter = v; renderSearch($("searchInput").value); },
+    () => { searchPlayableOnly = !searchPlayableOnly; renderSearch($("searchInput").value); });
   const query = (q || "").trim().toLowerCase();
-  const ids = TRACKS.filter((t) => !query ||
-    (t.title + " " + t.artist + " " + t.genre + " " + t.mood).toLowerCase().includes(query)).map((t) => t.id);
-  renderList($("searchResults"), ids);
+  const ids = allTracks().filter((t) =>
+    (!searchFilter || t.genre === searchFilter) && (!searchPlayableOnly || isPlayable(t)) &&
+    (!query || (t.title + " " + t.artist + " " + (t.album || "") + " " + t.genre + " " +
+      (t.language || "") + " " + (t.mood || "")).toLowerCase().includes(query))).map((t) => t.id);
+  renderList($("searchResults"), ids.slice(0, 60));
   $("searchEmpty").hidden = ids.length > 0;
   $("searchClear").hidden = !query;
 }
@@ -351,7 +382,8 @@ function openPlaylist(p, curated) {
   openPl = { p, curated: !!curated };
   $("plHead").innerHTML = '<span class="cover" style="' + coverStyle(p.hue != null ? p.hue : 150) + '" aria-hidden="true">' +
     '<span class="cover-letter">' + esc(p.name.charAt(0)) + '</span></span><div><h2>' + esc(p.name) + "</h2><p>" +
-    esc(curated ? p.desc : "Your playlist") + " · " + p.tracks.length + " tracks</p></div>";
+    esc(curated ? p.desc : "Your playlist") + " · " + p.tracks.length + " entries · " +
+    p.tracks.filter((id) => isPlayable(byId(id))).length + " playable</p></div>";
   $("plRename").hidden = !!curated;
   $("plDelete").hidden = !!curated;
   renderList($("plList"), p.tracks.slice(), curated ? {} : { playlistId: p.id });
@@ -361,16 +393,25 @@ function openPlaylist(p, curated) {
 function renderHome() {
   const h = new Date().getHours();
   $("greeting").textContent = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+  const total = allTracks().length, playable = allTracks().filter(isPlayable).length;
+  $("catalogueStats").textContent = total + " catalogue entries · " + playable +
+    " playable royalty-free tracks · " + (total - playable) + " demo entries (licence pending)";
   const hero = CURATED[0];
   $("hero").innerHTML = '<div class="kicker">Featured playlist</div><h2>' + esc(hero.name) + "</h2><p>" +
-    esc(hero.desc) + " · " + hero.tracks.length + ' demo tracks</p>' +
+    esc(hero.desc) + " · " + hero.tracks.length + ' playable tracks</p>' +
     '<button class="play-all" id="heroPlay" type="button" aria-label="Play ' + esc(hero.name) + '">▶ Play</button> ' +
     '<button class="chip-btn" id="heroOpen" type="button">Open</button>';
   $("heroPlay").addEventListener("click", () => playTrack(hero.tracks[0], hero.tracks));
   $("heroOpen").addEventListener("click", () => openPlaylist(hero, true));
+  const trending = allTracks().slice().sort((a, b) => (b.plays || 0) - (a.plays || 0)).slice(0, 10);
+  renderList($("trendingList"), trending.map((t) => t.id));
+  const fresh = allTracks().slice().sort((a, b) => String(b.releaseDate || "").localeCompare(String(a.releaseDate || ""))).slice(0, 10);
+  renderList($("newList"), fresh.map((t) => t.id));
+  const featured = $("featuredRow"); featured.innerHTML = "";
+  CURATED.filter((p) => p.category).forEach((p) => featured.appendChild(playlistCard(p, true)));
   const made = $("madeRow"); made.innerHTML = "";
-  CURATED.forEach((p) => made.appendChild(playlistCard(p, true)));
-  renderList($("homeList"), TRACKS.slice(0, 8).map((t) => t.id));
+  CURATED.filter((p) => !p.category).forEach((p) => made.appendChild(playlistCard(p, true)));
+  renderList($("homeList"), allTracks().filter(isPlayable).slice(0, 8).map((t) => t.id));
   renderRecent();
 }
 
@@ -397,7 +438,13 @@ function sheetItem(label, onClick, cls) {
 }
 function openTrackMenu(t, opts) {
   openSheet(t.title + " — " + t.artist, (body) => {
-    body.appendChild(sheetItem("▶  Play", () => { closeSheet(); playTrack(t.id); }));
+    if (isPlayable(t)) body.appendChild(sheetItem("▶  Play", () => { closeSheet(); playTrack(t.id); }));
+    else {
+      const note = document.createElement("p"); note.className = "sheet-note";
+      note.textContent = "Catalogue demo — licence pending. This entry is sample metadata only and cannot play.";
+      body.appendChild(note);
+    }
+    body.appendChild(sheetItem("ℹ  Track & licence info", () => openTrackInfo(t)));
     body.appendChild(sheetItem(isFav(t.id) ? "♥  Remove from favourites" : "♡  Add to favourites",
       () => { closeSheet(); toggleFav(t.id); }));
     body.appendChild(sheetItem("＋  Add to playlist…", () => openAddToPlaylist(t)));
@@ -460,8 +507,11 @@ function openPlaylistNameSheet(existing, onDone) {
 $("createPlaylistBtn").addEventListener("click", () => openPlaylistNameSheet(null));
 $("plBack").addEventListener("click", () => showView(openPl && openPl.curated ? "home" : "library"));
 $("plPlayAll").addEventListener("click", () => {
-  if (openPl && openPl.p.tracks.length) playTrack(openPl.p.tracks[0], openPl.p.tracks);
-  else toast("Add some tracks first");
+  const playableIds = openPl ? openPl.p.tracks.filter((id) => isPlayable(byId(id))) : [];
+  if (playableIds.length) playTrack(playableIds[0], playableIds);
+  else toast(openPl && openPl.p.tracks.length
+    ? "No playable tracks here — entries are catalogue demos (licence pending)"
+    : "Add some tracks first");
 });
 $("plRename").addEventListener("click", () => { if (openPl && !openPl.curated) openPlaylistNameSheet(openPl.p); });
 $("plDelete").addEventListener("click", () => {
@@ -487,7 +537,7 @@ function showView(name) {
 }
 document.querySelectorAll("[data-view]").forEach((b) =>
   b.addEventListener("click", () => showView(b.dataset.view)));
-$("exploreClear").addEventListener("click", () => { exploreFilter = null; renderExploreList(); });
+$("exploreClear").addEventListener("click", () => { exploreFilter = null; explorePlayableOnly = false; renderExplore(); });
 $("searchInput").addEventListener("input", (e) => renderSearch(e.target.value));
 $("searchClear").addEventListener("click", () => { $("searchInput").value = ""; renderSearch(""); $("searchInput").focus(); });
 
@@ -580,21 +630,140 @@ if ("serviceWorker" in navigator &&
   });
 }
 
+
+/* ---------- admin: licensed-track import ---------- */
+let pendingImport = [];
+function downloadText(name, text) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+function importedTrackFrom(o) {
+  const hue = o.artworkHue === "" || o.artworkHue == null ? 145 : Number(o.artworkHue);
+  return {
+    id: "imp" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    title: o.title, artist: o.artist, album: o.album || "Imported catalogue",
+    genre: o.genre || "Instrumental", language: o.language || "Unknown",
+    mood: "Imported", hue, artworkHue: hue,
+    releaseDate: o.releaseDate || new Date().toISOString().slice(0, 10),
+    plays: 0, durationLabel: null,
+    audioUrl: o.audioUrl || null, playable: !!o.audioUrl,
+    licence: o.licence || "Licence pending — catalogue demo only",
+    source: o.source || "Admin import", attribution: o.attribution || ""
+  };
+}
+function renderAll() {
+  renderHome(); renderExplore(); renderSearch($("searchInput").value); renderLibrary(); renderAdmin();
+}
+function renderAdmin() {
+  const list = $("importedList"); if (!list) return;
+  list.innerHTML = "";
+  importedTracks.forEach((t) => {
+    const row = trackRow(t, importedTracks.filter(isPlayable).map((x) => x.id), {});
+    const del = document.createElement("button");
+    del.className = "icon-btn"; del.type = "button"; del.textContent = "✕";
+    del.setAttribute("aria-label", "Delete imported track " + t.title);
+    del.addEventListener("click", () => {
+      openSheet("Delete imported track?", (body) => {
+        const note = document.createElement("p"); note.className = "sheet-note";
+        note.innerHTML = "Delete <b>" + esc(t.title) + "</b> from your catalogue?";
+        body.appendChild(note);
+        body.appendChild(sheetItem("Delete track", () => {
+          importedTracks = importedTracks.filter((x) => x.id !== t.id);
+          state.favs = state.favs.filter((x) => x !== t.id);
+          state.playlists.forEach((p) => { p.tracks = p.tracks.filter((x) => x !== t.id); });
+          save(true); closeSheet(); renderAll(); toast("Imported track deleted");
+        }, "danger"));
+      });
+    });
+    row.appendChild(del);
+    list.appendChild(row);
+  });
+  $("importedEmpty").hidden = importedTracks.length > 0;
+}
+function previewCSV(text) {
+  const result = window.SonoraCSV.validateImport(text);
+  const box = $("csvPreview");
+  pendingImport = result.valid;
+  $("csvImportBtn").hidden = !result.valid.length;
+  if (result.headerError) {
+    box.innerHTML = '<p class="err">' + esc(result.headerError) + "</p>";
+    return;
+  }
+  let html = "<p><span class='ok'>" + result.valid.length + " valid</span> · " +
+    "<span class='err'>" + result.invalid.length + " invalid</span> row(s). " +
+    "Only valid rows will be imported.</p>";
+  html += "<table><thead><tr><th>Row</th><th>Title</th><th>Artist</th><th>Genre</th><th>Audio</th><th>Status</th></tr></thead><tbody>";
+  result.valid.forEach((o) => {
+    html += "<tr><td>" + o._row + "</td><td>" + esc(o.title) + "</td><td>" + esc(o.artist) +
+      "</td><td>" + esc(o.genre || "Instrumental") + "</td><td>" + (o.audioUrl ? "Playable" : "Metadata only") +
+      "</td><td class='ok'>OK</td></tr>";
+  });
+  result.invalid.forEach((x) => {
+    html += "<tr><td>" + x.row + "</td><td>" + esc(x.data.title || "—") + "</td><td>" + esc(x.data.artist || "—") +
+      "</td><td>" + esc(x.data.genre || "—") + "</td><td>" + (x.data.audioUrl ? "Yes" : "No") +
+      "</td><td class='err'>" + esc(x.errors.join("; ")) + "</td></tr>";
+  });
+  box.innerHTML = html + "</tbody></table>";
+}
+function wireAdmin() {
+  const sel = $("adminGenre");
+  CATEGORIES.forEach((c) => {
+    const o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o);
+  });
+  $("openAdminBtn").addEventListener("click", () => showView("admin"));
+  $("csvTemplateBtn").addEventListener("click", () => downloadText("sonora-import-template.csv", window.SonoraCSV.template()));
+  $("csvExportBtn").addEventListener("click", () => {
+    const rows = allTracks().map((t) => ({ title: t.title, artist: t.artist, album: t.album,
+      genre: t.genre, language: t.language, audioUrl: t.audioUrl || "", licence: t.licence,
+      source: t.source, attribution: t.attribution, releaseDate: t.releaseDate, artworkHue: t.artworkHue }));
+    downloadText("sonora-catalogue.csv", window.SonoraCSV.toCSV(rows));
+    toast("Catalogue CSV exported");
+  });
+  $("csvFile").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0]; if (!file) return;
+    file.text().then((text) => { $("csvText").value = text; previewCSV(text); })
+      .catch(() => toast("Could not read that file"));
+  });
+  $("csvPreviewBtn").addEventListener("click", () => previewCSV($("csvText").value));
+  $("csvImportBtn").addEventListener("click", () => {
+    if (!pendingImport.length) return;
+    const added = pendingImport.map(importedTrackFrom);
+    importedTracks = importedTracks.concat(added);
+    pendingImport = []; $("csvImportBtn").hidden = true;
+    $("csvPreview").innerHTML = ""; $("csvText").value = "";
+    save(true); renderAll();
+    toast(added.length + " track(s) imported");
+  });
+  $("adminForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const o = {};
+    new FormData(e.target).forEach((v, k) => { o[k] = String(v).trim(); });
+    const errors = window.SonoraCSV.validateRow(o);
+    if (errors.length) { toast(errors[0]); return; }
+    importedTracks = importedTracks.concat([importedTrackFrom(o)]);
+    save(true); e.target.reset(); renderAll();
+    toast("Track added to catalogue");
+  });
+}
+
 /* ---------- init ---------- */
 function init() {
-  renderHome(); renderExplore(); renderSearch(""); renderLibrary();
+  wireAdmin();
+  renderHome(); renderExplore(); renderSearch(""); renderLibrary(); renderAdmin();
   syncToggles(); syncInstallButtons();
   $("volBar").value = Math.round(state.volume * 100);
   $("fullVol").value = Math.round(state.volume * 100);
   audio.volume = state.volume;
   if (state.last && byId(state.last.trackId)) {
-    queue = (state.last.queue || []).filter(byId);
+    queue = (state.last.queue || []).filter((id) => isPlayable(byId(id)));
     if (!queue.includes(state.last.trackId)) queue = [state.last.trackId];
     queueIndex = queue.indexOf(state.last.trackId);
     loadTrack(state.last.trackId, state.last.position || 0, false); // restored paused
   } else {
-    queue = TRACKS.map((t) => t.id); queueIndex = 0;
-    currentId = TRACKS[0].id;
+    queue = allTracks().filter(isPlayable).map((t) => t.id); queueIndex = 0;
+    currentId = queue[0];
     updateNowPlaying();
   }
   updatePlayUI();
