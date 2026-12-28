@@ -21,8 +21,16 @@ so it works from a GitHub Pages project subpath such as `/sonora/`.
 Demo audio is the royalty-free example music from
 [SoundHelix](https://www.soundhelix.com/audio-examples)
 (`https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3` … `Song-16.mp3`).
-Track titles and artist names in the catalogue are **fictional demo names** mapped onto those
-example songs. Audio streams from SoundHelix, so playback needs an internet connection; the
+Track titles and artist names for those are **fictional demo names** mapped onto the
+example songs.
+
+The **Hindi** section (Indore, Dhaka, Balzan Groove, Himalayan Atmosphere, Desert City,
+East of Tunesia, Eastern Thought, Mystery Bazaar) is by
+[Kevin MacLeod](https://incompetech.com/music/royalty-free/) (incompetech.com), licensed
+under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+These are Indian/world-flavoured instrumental pieces — no Bollywood or copyrighted songs.
+
+Audio streams from SoundHelix/Incompetech, so playback needs an internet connection; the
 app shell itself works offline after the first visit.
 
 ## Publish on GitHub Pages (no desktop terminal needed)
@@ -49,5 +57,5 @@ install icon in the address bar).
 
 - Favourites, playlists, volume, shuffle/repeat and the last track + position are stored in
   `localStorage` on the device — no account, no server.
-- To ship an update, bump the cache name in `sw.js` (e.g. `sonora-shell-v2`) so installed
+- To ship an update, bump the cache name in `sw.js` (e.g. `sonora-shell-v3`) so installed
   copies pick up the new shell.

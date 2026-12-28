@@ -1,6 +1,8 @@
 "use strict";
-/* SONORA — static PWA music player. Demo audio: SoundHelix example songs.
-   Track titles/artists below are fictional demo catalogue names. */
+/* SONORA — static PWA music player. Demo audio: SoundHelix example songs
+   (fictional demo titles) + Hindi section by Kevin MacLeod (incompetech.com),
+   licensed under Creative Commons Attribution 4.0:
+   https://creativecommons.org/licenses/by/4.0/ */
 const AUDIO_BASE = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-";
 const TRACKS = [
   { id: "t1",  n: 1,  title: "Neon Skyline",     artist: "Vector Hearts",  genre: "Electronic", mood: "Night Drive", hue: 145 },
@@ -18,16 +20,26 @@ const TRACKS = [
   { id: "t13", n: 13, title: "Heartbeat City",   artist: "Pulse Theory",   genre: "Workout",    mood: "Energy",      hue: 355 },
   { id: "t14", n: 14, title: "Fern & Fog",       artist: "Marina Sol",     genre: "Chill",      mood: "Calm",        hue: 130 },
   { id: "t15", n: 15, title: "Blueprint Mind",   artist: "Kite & Co.",     genre: "Focus",      mood: "Study",       hue: 205 },
-  { id: "t16", n: 16, title: "Encore Lights",    artist: "The Northline",  genre: "Electronic", mood: "Energy",      hue: 160 }
+  { id: "t16", n: 16, title: "Encore Lights",    artist: "The Northline",  genre: "Electronic", mood: "Energy",      hue: 160 },
+  /* Hindi / Indian section — real titles, Kevin MacLeod (incompetech.com), CC BY 4.0 */
+  { id: "h1", title: "Indore",                artist: "Kevin MacLeod", genre: "Hindi", mood: "Desi Groove",    hue: 28,  url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Indore.mp3" },
+  { id: "h2", title: "Dhaka",                 artist: "Kevin MacLeod", genre: "Hindi", mood: "Sufi Evening",   hue: 160, url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dhaka.mp3" },
+  { id: "h3", title: "Balzan Groove",         artist: "Kevin MacLeod", genre: "Hindi", mood: "Desi Groove",    hue: 340, url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Balzan%20Groove.mp3" },
+  { id: "h4", title: "Himalayan Atmosphere",  artist: "Kevin MacLeod", genre: "Hindi", mood: "Calm",           hue: 200, url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Himalayan%20Atmosphere.mp3" },
+  { id: "h5", title: "Desert City",           artist: "Kevin MacLeod", genre: "Hindi", mood: "Night Drive",    hue: 42,  url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Desert%20City.mp3" },
+  { id: "h6", title: "East of Tunesia",       artist: "Kevin MacLeod", genre: "Hindi", mood: "Sufi Evening",   hue: 275, url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/East%20of%20Tunesia.mp3" },
+  { id: "h7", title: "Eastern Thought",       artist: "Kevin MacLeod", genre: "Hindi", mood: "Study",          hue: 120, url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Eastern%20Thought.mp3" },
+  { id: "h8", title: "Mystery Bazaar",        artist: "Kevin MacLeod", genre: "Hindi", mood: "Happy",          hue: 18,  url: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Mystery%20Bazaar.mp3" }
 ];
 const CURATED = [
+  { id: "c-hindi", name: "Hindi Vibes",    desc: "Indian-flavoured instrumental picks",  hue: 28,  tracks: ["h1", "h2", "h3", "h4", "h5", "h6", "h7", "h8"] },
   { id: "c-neon",  name: "Neon Nights",    desc: "Night-drive electronic & moody picks", hue: 265, tracks: ["t1", "t9", "t12", "t5", "t16"] },
   { id: "c-focus", name: "Morning Focus",  desc: "Calm tracks to study and work to",     hue: 200, tracks: ["t4", "t10", "t15", "t2", "t7"] },
   { id: "c-energy",name: "Energy Boost",   desc: "High-tempo workout fuel",              hue: 18,  tracks: ["t8", "t13", "t3", "t5", "t11"] },
   { id: "c-chill", name: "Chill Evenings", desc: "Slow down, breathe out",               hue: 160, tracks: ["t7", "t14", "t2", "t6", "t9"] }
 ];
 const byId = (id) => TRACKS.find((t) => t.id === id);
-const audioUrl = (t) => AUDIO_BASE + t.n + ".mp3";
+const audioUrl = (t) => t.url || (AUDIO_BASE + t.n + ".mp3");
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
