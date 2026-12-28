@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SONORA — Music that moves you</title>
+<meta name="description" content="SONORA is a premium music streaming web app with royalty-free demo tracks, playlists and favourites.">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SONORA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+<div class="layout">
+  <!-- Desktop sidebar -->
+  <aside class="sidebar" aria-label="Sidebar">
+    <div class="logo"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>SONORA</div>
+    <nav class="side-nav" aria-label="Main">
+      <button class="nav-btn is-active" data-view="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Home</button>
+      <button class="nav-btn" data-view="explore" aria-label="Explore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.7 6.3-2 5-5 2 2-5z"/></svg>Explore</button>
+      <button class="nav-btn" data-view="search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.4-1.4-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>Search</button>
+      <button class="nav-btn" data-view="library" aria-label="Library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h3v18H4zM9.5 3h3v18h-3zM17.6 3.6l2.9.8-4.6 17.4-2.9-.8z"/></svg>Library</button>
+    </nav>
+    <button id="installBtnSide" class="install-btn" type="button">Install app</button>
+    <p class="side-credits">Demo audio: SoundHelix examples.<br>Catalogue titles are fictional demo names.</p>
+  </aside>
+
+  <div class="content">
+    <!-- Mobile top bar -->
+    <header class="topbar">
+      <div class="logo"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>SONORA</div>
+      <button id="installBtn" class="install-btn small" type="button">Install</button>
+    </header>
+
+    <main id="main">
+      <!-- HOME -->
+      <section id="view-home" class="view is-active" aria-label="Home">
+        <h1 id="greeting" class="greeting">Good evening</h1>
+        <p class="sub">Royalty-free demo tracks, ready to play.</p>
+        <div id="hero" class="hero"></div>
+        <div id="recentWrap" class="row-wrap" hidden>
+          <h2 class="row-title">Recently played</h2>
+          <div id="recentRow" class="card-row"></div>
+        </div>
+        <div class="row-wrap">
+          <h2 class="row-title">Made for you</h2>
+          <div id="madeRow" class="card-row"></div>
+        </div>
+        <div class="row-wrap">
+          <h2 class="row-title">Top demo tracks</h2>
+          <div id="homeList" class="track-list"></div>
+        </div>
+      </section>
+
+      <!-- EXPLORE -->
+      <section id="view-explore" class="view" aria-label="Explore">
+        <h1 class="greeting">Explore</h1>
+        <p class="sub">Pick a mood, press play.</p>
+        <div id="genreGrid" class="genre-grid"></div>
+        <div class="row-wrap">
+          <h2 class="row-title"><span id="exploreLabel">All tracks</span>
+            <button id="exploreClear" class="chip-btn" type="button" hidden>Clear filter</button></h2>
+          <div id="exploreList" class="track-list"></div>
+        </div>
+      </section>
+
+      <!-- SEARCH -->
+      <section id="view-search" class="view" aria-label="Search">
+        <h1 class="greeting">Search</h1>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.4-1.4-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
+          <input id="searchInput" type="search" placeholder="Search title, artist, genre or mood" aria-label="Search tracks" autocomplete="off">
+          <button id="searchClear" class="icon-btn" type="button" aria-label="Clear search" hidden>&times;</button>
+        </div>
+        <div id="searchResults" class="track-list"></div>
+        <div id="searchEmpty" class="empty" hidden>
+          <div class="empty-art" aria-hidden="true">♪</div>
+          <p>No tracks found.</p><p class="sub">Try a title, artist, genre or mood.</p>
+        </div>
+      </section>
+
+      <!-- LIBRARY -->
+      <section id="view-library" class="view" aria-label="Library">
+        <h1 class="greeting">Your Library</h1>
+        <div class="row-wrap">
+          <h2 class="row-title">Favourites</h2>
+          <div id="favList" class="track-list"></div>
+          <div id="favEmpty" class="empty" hidden>
+            <div class="empty-art" aria-hidden="true">♥</div>
+            <p>No favourites yet.</p><p class="sub">Tap the heart on any track to save it here.</p>
+          </div>
+        </div>
+        <div class="row-wrap">
+          <h2 class="row-title">Your playlists
+            <button id="createPlaylistBtn" class="chip-btn primary" type="button">+ New playlist</button></h2>
+          <div id="playlistGrid" class="playlist-grid"></div>
+          <div id="playlistEmpty" class="empty" hidden>
+            <div class="empty-art" aria-hidden="true">≡</div>
+            <p>No playlists yet.</p><p class="sub">Create one and add tracks from any track menu.</p>
+          </div>
+        </div>
+        <p class="credits">About SONORA — a demo music web app. Audio: royalty-free example songs from
+          <a href="https://www.soundhelix.com/audio-examples" target="_blank" rel="noopener">SoundHelix</a>.
+          Track titles and artist names in this catalogue are fictional demo names.</p>
+      </section>
+
+      <!-- PLAYLIST DETAIL -->
+      <section id="view-playlist" class="view" aria-label="Playlist">
+        <button id="plBack" class="chip-btn" type="button">&larr; Back</button>
+        <div id="plHead" class="pl-head"></div>
+        <div class="pl-actions">
+          <button id="plPlayAll" class="play-all" type="button" aria-label="Play playlist">▶ Play</button>
+          <button id="plRename" class="chip-btn" type="button">Rename</button>
+          <button id="plDelete" class="chip-btn danger" type="button">Delete</button>
+        </div>
+        <div id="plList" class="track-list"></div>
+        <div id="plEmpty" class="empty" hidden>
+          <div class="empty-art" aria-hidden="true">♪</div>
+          <p>This playlist is empty.</p><p class="sub">Use a track's ⋯ menu and choose “Add to playlist”.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Player bar / mini player -->
+<div id="player" class="player" aria-label="Player">
+  <div class="mini-progress" aria-hidden="true"><span id="miniProgress"></span></div>
+  <button id="miniMain" class="mini-main" type="button" aria-label="Open now playing">
+    <span id="miniCover" class="cover mini-cover" aria-hidden="true"></span>
+    <span class="mini-meta"><span id="miniTitle" class="mini-title">Nothing playing</span>
+    <span id="miniArtist" class="mini-artist">Pick a track to start</span></span>
+  </button>
+  <div class="seek-wrap">
+    <span id="timeCur" class="time">0:00</span>
+    <input id="seekBar" class="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+    <span id="timeDur" class="time">0:00</span>
+  </div>
+  <div class="player-controls">
+    <button id="btnShuffle" class="icon-btn toggle" type="button" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l10 12h4v-3h-3L8 3H3v3h3.6L8 8.2 6.6 10H3zM21 9V6h-4l-2.5 3 1.5 2L17.6 9.6 18 9h3zM3 18h3.6L8 16.2 9.4 18 8 20.2 6.6 18H3z" transform="scale(.92) translate(1 1)"/></svg></button>
+    <button id="btnPrev" class="icon-btn" type="button" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+    <button id="btnPlay" class="play-btn" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="btnPlayIcon" d="M8 5v14l11-7z"/></svg></button>
+    <button id="btnNext" class="icon-btn" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+    <button id="btnRepeat" class="icon-btn toggle" type="button" aria-label="Repeat" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg><span id="repeatOne" class="repeat-one" hidden>1</span></button>
+    <button id="btnFavMini" class="icon-btn" type="button" aria-label="Favourite current track" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9C.4 8.9 2.2 5 5.8 5c2 0 3.4 1.1 4.2 2.4h4C14.8 6.1 16.2 5 18.2 5c3.6 0 5.4 3.9 3.8 7-2.5 4.4-10 9-10 9z" transform="scale(.92) translate(1 .5)"/></svg></button>
+  </div>
+  <div class="vol-wrap">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+    <input id="volBar" class="vol" type="range" min="0" max="100" value="80" aria-label="Volume">
+  </div>
+</div>
+
+<!-- Mobile tab bar -->
+<nav id="tabbar" class="tabbar" aria-label="Main">
+  <button class="tab-btn is-active" data-view="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span>Home</span></button>
+  <button class="tab-btn" data-view="explore" aria-label="Explore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.7 6.3-2 5-5 2 2-5z"/></svg><span>Explore</span></button>
+  <button class="tab-btn" data-view="search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.4-1.4-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg><span>Search</span></button>
+  <button class="tab-btn" data-view="library" aria-label="Library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h3v18H4zM9.5 3h3v18h-3zM17.6 3.6l2.9.8-4.6 17.4-2.9-.8z"/></svg><span>Library</span></button>
+</nav>
+
+<!-- Full-screen now playing -->
+<div id="fullPlayer" class="full-player" role="dialog" aria-modal="true" aria-label="Now playing" hidden>
+  <button id="fullClose" class="icon-btn full-close" type="button" aria-label="Close now playing">⌄</button>
+  <div id="fullCover" class="cover full-cover" aria-hidden="true"></div>
+  <div class="full-meta">
+    <div><div id="fullTitle" class="full-title">Nothing playing</div>
+    <div id="fullArtist" class="full-artist">Pick a track to start</div></div>
+    <button id="fFav" class="icon-btn big" type="button" aria-label="Favourite current track" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9C.4 8.9 2.2 5 5.8 5c2 0 3.4 1.1 4.2 2.4h4C14.8 6.1 16.2 5 18.2 5c3.6 0 5.4 3.9 3.8 7-2.5 4.4-10 9-10 9z" transform="scale(.92) translate(1 .5)"/></svg></button>
+  </div>
+  <div class="full-seek">
+    <input id="fullSeek" class="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+    <div class="full-times"><span id="fullCur">0:00</span><span id="fullDur">0:00</span></div>
+  </div>
+  <div class="full-controls">
+    <button id="fShuffle" class="icon-btn toggle" type="button" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l10 12h4v-3h-3L8 3H3v3h3.6L8 8.2 6.6 10H3zM21 9V6h-4l-2.5 3 1.5 2L17.6 9.6 18 9h3zM3 18h3.6L8 16.2 9.4 18 8 20.2 6.6 18H3z" transform="scale(.92) translate(1 1)"/></svg></button>
+    <button id="fPrev" class="icon-btn big" type="button" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+    <button id="fPlay" class="play-btn huge" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fPlayIcon" d="M8 5v14l11-7z"/></svg></button>
+    <button id="fNext" class="icon-btn big" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+    <button id="fRepeat" class="icon-btn toggle" type="button" aria-label="Repeat" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg><span id="fRepeatOne" class="repeat-one" hidden>1</span></button>
+  </div>
+  <div class="full-vol">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+    <input id="fullVol" class="vol" type="range" min="0" max="100" value="80" aria-label="Volume">
+  </div>
+</div>
+
+<!-- Bottom sheet -->
+<div id="sheetBackdrop" class="sheet-backdrop" hidden>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <h3 id="sheetTitle" class="sheet-title"></h3>
+    <div id="sheetBody" class="sheet-body"></div>
+    <button id="sheetClose" class="sheet-cancel" type="button">Cancel</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<audio id="audio" preload="metadata"></audio>
+<script src="app.js"></script>
+</body>
+</html>
