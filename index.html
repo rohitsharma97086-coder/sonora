@@ -46,6 +46,11 @@
         <h1 id="greeting" class="greeting">Good evening</h1>
         <p class="sub" id="catalogueStats">Music discovery catalogue — playable royalty-free tracks plus clearly marked demo entries.</p>
         <div id="hero" class="hero"></div>
+        <div class="row-wrap">
+          <h2 class="row-title">Real Songs <span class="badge preview">30s preview</span></h2>
+          <p class="sub">Search real Bollywood, Punjabi, Hindi and English songs. Song previews provided by Apple iTunes — 30-second previews only, full songs on Apple Music.</p>
+          <div id="homeRealChips" class="chip-row" role="group" aria-label="Real songs quick searches"></div>
+        </div>
         <div id="recentWrap" class="row-wrap" hidden>
           <h2 class="row-title">Recently played</h2>
           <div id="recentRow" class="card-row"></div>
@@ -88,16 +93,40 @@
       <!-- SEARCH -->
       <section id="view-search" class="view" aria-label="Search">
         <h1 class="greeting">Search</h1>
+        <div class="segmented" role="group" aria-label="Search source">
+          <button id="searchModeCatalogue" class="segmented-btn is-active" type="button" aria-pressed="true">SONORA Catalogue</button>
+          <button id="searchModeReal" class="segmented-btn" type="button" aria-pressed="false">Real Songs (Apple)</button>
+        </div>
         <div class="search-box">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.4-1.4-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
           <input id="searchInput" type="search" placeholder="Search song, artist, album, language or genre" aria-label="Search tracks" autocomplete="off">
           <button id="searchClear" class="icon-btn" type="button" aria-label="Clear search" hidden>&times;</button>
         </div>
-        <div id="searchChips" class="chip-row" role="group" aria-label="Search category filters"></div>
-        <div id="searchResults" class="track-list"></div>
-        <div id="searchEmpty" class="empty" hidden>
-          <div class="empty-art" aria-hidden="true">♪</div>
-          <p>No tracks found.</p><p class="sub">Try a song, artist, album, language or genre.</p>
+        <div id="catalogueSearchTools">
+          <div id="searchChips" class="chip-row" role="group" aria-label="Search category filters"></div>
+          <div id="searchResults" class="track-list"></div>
+          <div id="searchEmpty" class="empty" hidden>
+            <div class="empty-art" aria-hidden="true">♪</div>
+            <p>No tracks found.</p><p class="sub">Try a song, artist, album, language or genre.</p>
+          </div>
+        </div>
+        <div id="realSearchTools" hidden>
+          <p class="sub real-attribution">Real songs via Apple iTunes — every result is a <b>30-second preview</b>, not the full song. Song previews provided by Apple iTunes.</p>
+          <div id="realChips" class="chip-row" role="group" aria-label="Real songs quick searches"></div>
+          <div id="realLoading" class="track-list" hidden aria-label="Loading real songs">
+            <div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div>
+          </div>
+          <div id="realResults" class="track-list"></div>
+          <div id="realEmpty" class="empty">
+            <div class="empty-art" aria-hidden="true">♪</div>
+            <p>Search real songs.</p><p class="sub">Try Bollywood, Punjabi, Arijit Singh — or tap a chip above. Previews are 30 seconds.</p>
+          </div>
+          <div id="realError" class="empty" hidden>
+            <div class="empty-art" aria-hidden="true">!</div>
+            <p>Could not load real songs.</p><p class="sub">Check your connection — previews stream from Apple and need internet.</p>
+            <button id="realRetry" class="chip-btn primary" type="button">Retry</button>
+          </div>
+          <p class="credits">Song previews provided by Apple iTunes. Full songs require Apple Music or another licensed service.</p>
         </div>
       </section>
 
@@ -245,6 +274,7 @@
     <div id="fullArtist" class="full-artist">Pick a track to start</div></div>
     <button id="fFav" class="icon-btn big" type="button" aria-label="Favourite current track" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9C.4 8.9 2.2 5 5.8 5c2 0 3.4 1.1 4.2 2.4h4C14.8 6.1 16.2 5 18.2 5c3.6 0 5.4 3.9 3.8 7-2.5 4.4-10 9-10 9z" transform="scale(.92) translate(1 .5)"/></svg></button>
   </div>
+  <p id="fullPreviewNote" class="full-preview-note" hidden>30-second preview via Apple iTunes — not the full song. <a id="fullAppleLink" href="#" target="_blank" rel="noopener">Open in Apple Music</a></p>
   <div class="full-seek">
     <input id="fullSeek" class="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
     <div class="full-times"><span id="fullCur">0:00</span><span id="fullDur">0:00</span></div>

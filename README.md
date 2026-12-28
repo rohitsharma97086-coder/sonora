@@ -95,3 +95,21 @@ install icon in the address bar).
   `localStorage` on the device — no account, no server.
 - To ship an update, bump the cache name in `sw.js` (currently `sonora-shell-v3`) so installed
   copies pick up the new shell.
+
+## Real Songs — Apple iTunes Search API
+
+Search has a **Real Songs (Apple)** mode powered by the public
+[Apple iTunes Search API](https://performance-partners.apple.com/search-api)
+(`https://itunes.apple.com/search`, `country=IN`, no API key needed). Home and Search offer
+quick chips (Bollywood, Punjabi, Hindi Romantic, Arijit Singh, Diljit Dosanjh, English Pop,
+Hip-Hop, Lo-Fi).
+
+- Results are real songs with real artwork, but playback is **Apple's 30-second preview only** —
+  never the full song. Rows and the player are badged “30s preview”, and each preview links
+  **Open in Apple Music** for the full track. Song previews provided by Apple iTunes.
+- No audio is downloaded or copied into this repo; previews stream from Apple and need internet.
+  API responses are network-only and are not cached by the service worker.
+- Favourited/playlisted/played preview tracks persist their metadata (title, artist, artwork,
+  preview URL, Apple Music link) in `localStorage`, so Library favourites still play the
+  30-second preview after reload.
+- Full-song playback would require a proper music licence or a licensed service integration.
