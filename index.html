@@ -93,10 +93,13 @@
       <!-- SEARCH -->
       <section id="view-search" class="view" aria-label="Search">
         <h1 class="greeting">Search</h1>
-        <div class="segmented" role="group" aria-label="Search source">
-          <button id="searchModeCatalogue" class="segmented-btn is-active" type="button" aria-pressed="true">SONORA Catalogue</button>
-          <button id="searchModeReal" class="segmented-btn" type="button" aria-pressed="false">Real Songs (Apple)</button>
+        <div class="segmented providers" role="group" aria-label="Search providers">
+          <button id="providerAll" class="segmented-btn is-active" type="button" aria-pressed="true">All</button>
+          <button id="providerCatalogue" class="segmented-btn" type="button" aria-pressed="false">Catalogue</button>
+          <button id="providerApple" class="segmented-btn" type="button" aria-pressed="false">Apple</button>
+          <button id="providerJamendo" class="segmented-btn" type="button" aria-pressed="false">Jamendo</button>
         </div>
+        <p id="providerStatus" class="provider-status" aria-live="polite"></p>
         <div class="search-box">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.4-1.4-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
           <input id="searchInput" type="search" placeholder="Search song, artist, album, language or genre" aria-label="Search tracks" autocomplete="off">
@@ -110,23 +113,28 @@
             <p>No tracks found.</p><p class="sub">Try a song, artist, album, language or genre.</p>
           </div>
         </div>
-        <div id="realSearchTools" hidden>
-          <p class="sub real-attribution">Real songs via Apple iTunes — every result is a <b>30-second preview</b>, not the full song. Song previews provided by Apple iTunes.</p>
+        <div id="realSearchTools">
+          <p class="sub real-attribution">Apple results are <b>30-second previews</b> (song previews provided by Apple iTunes). Jamendo results are <b>full authorized tracks</b> once you add a free Client ID in Admin → API Settings.</p>
           <div id="realChips" class="chip-row" role="group" aria-label="Real songs quick searches"></div>
+          <div id="jamendoSetupCard" class="admin-card" hidden>
+            <h2 class="row-title">Jamendo needs a free Client ID</h2>
+            <p class="sub">Jamendo gives full authorized tracks from independent artists, but its API needs a free Client ID. No fake results are shown until you add one.</p>
+            <button id="jamendoSetupBtn" class="chip-btn primary" type="button">Set up Jamendo in Admin</button>
+          </div>
           <div id="realLoading" class="track-list" hidden aria-label="Loading real songs">
             <div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div>
           </div>
           <div id="realResults" class="track-list"></div>
           <div id="realEmpty" class="empty">
             <div class="empty-art" aria-hidden="true">♪</div>
-            <p>Search real songs.</p><p class="sub">Try Bollywood, Punjabi, Arijit Singh — or tap a chip above. Previews are 30 seconds.</p>
+            <p>Search everywhere.</p><p class="sub">SONORA catalogue + Apple 30s previews + Jamendo full tracks (with Client ID). Try Bollywood, Punjabi, Arijit Singh — or tap a chip above.</p>
           </div>
           <div id="realError" class="empty" hidden>
             <div class="empty-art" aria-hidden="true">!</div>
-            <p>Could not load real songs.</p><p class="sub">Check your connection — previews stream from Apple and need internet.</p>
+            <p>Could not load external songs.</p><p class="sub">Check your connection — Apple previews and Jamendo tracks stream online and need internet. The SONORA catalogue still works offline.</p>
             <button id="realRetry" class="chip-btn primary" type="button">Retry</button>
           </div>
-          <p class="credits">Song previews provided by Apple iTunes. Full songs require Apple Music or another licensed service.</p>
+          <p class="credits">Song previews provided by Apple iTunes. Jamendo tracks are full authorized audio with per-track licence/attribution in track info. Spotify requires a backend (see Admin → API Settings).</p>
         </div>
       </section>
 
@@ -169,6 +177,43 @@
       <section id="view-admin" class="view" aria-label="Admin import">
         <h1 class="greeting">Catalogue Admin</h1>
         <p class="sub">Import only tracks you hold a licence for. Every playable import needs an https audio URL plus licence and source attribution.</p>
+        <div class="admin-card" id="apiSettings">
+          <h2 class="row-title">API Settings &amp; status</h2>
+          <p class="sub">This is a static site (GitHub Pages) — there is no backend and no secret can live here. Only public identifiers are stored, on this device only.</p>
+          <div class="api-row">
+            <div><b>Apple iTunes</b> — real songs, 30s previews<br><span id="apiStatusApple" class="api-state"></span>
+            <div id="apiTestAppleResult" class="api-test-result" aria-live="polite"></div></div>
+            <button id="apiTestApple" class="chip-btn" type="button">Test connection</button>
+          </div>
+          <div class="api-row">
+            <div><b>Jamendo</b> — full authorized tracks<br><span id="apiStatusJamendo" class="api-state"></span>
+            <div id="apiTestJamendoResult" class="api-test-result" aria-live="polite"></div></div>
+            <button id="apiTestJamendo" class="chip-btn" type="button">Test connection</button>
+          </div>
+          <p class="sub"><b>Jamendo setup (free, 2 minutes):</b> 1) Open
+            <a href="https://developer.jamendo.com/" target="_blank" rel="noopener">developer.jamendo.com</a> and sign in.
+            2) Create an application. 3) Copy its <b>Client ID</b>. 4) Paste it below and Save — it is a public identifier, stored only in this browser.</p>
+          <label class="field-label" for="jamendoClientId">Jamendo Client ID</label>
+          <div class="admin-actions">
+            <input id="jamendoClientId" class="admin-input" type="text" autocomplete="off" placeholder="Paste Jamendo Client ID">
+            <button id="jamendoSaveBtn" class="chip-btn primary" type="button">Save</button>
+          </div>
+          <div class="api-row">
+            <div><b>Spotify</b> — metadata via your backend<br><span id="apiStatusSpotify" class="api-state"></span>
+            <div id="apiTestSpotifyResult" class="api-test-result" aria-live="polite"></div></div>
+            <button id="apiTestSpotify" class="chip-btn" type="button">Test connection</button>
+          </div>
+          <p class="sub"><b>Why Spotify needs a backend:</b> Spotify search uses OAuth with a Client Secret. A secret in frontend code would be public to everyone, so it must stay on a server — and GitHub Pages has no server. To enable Spotify: create an app at
+            <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com</a>,
+            deploy a small backend that holds the secret and exposes <code>GET /spotify/search?q=…</code>,
+            then paste that backend URL below. Playback via Spotify's SDK also needs Premium + user login, and <code>preview_url</code> is deprecated for new apps. <b>Never paste a Spotify Client Secret into this app.</b></p>
+          <label class="field-label" for="spotifyBackendUrl">Spotify backend URL (optional)</label>
+          <div class="admin-actions">
+            <input id="spotifyBackendUrl" class="admin-input" type="url" autocomplete="off" placeholder="https://your-backend.example.com">
+            <button id="spotifySaveBtn" class="chip-btn primary" type="button">Save</button>
+          </div>
+          <p class="sub">Full guide: <code>docs/API_SETUP.md</code> in the repository. Optional Supabase schema: <code>supabase/schema.sql</code> (not connected; SONORA keeps local storage).</p>
+        </div>
         <div class="admin-card">
           <h2 class="row-title">CSV import</h2>
           <p class="sub">Columns: title, artist, album, genre, language, audioUrl, licence, source, attribution, releaseDate, artworkHue</p>
@@ -274,7 +319,7 @@
     <div id="fullArtist" class="full-artist">Pick a track to start</div></div>
     <button id="fFav" class="icon-btn big" type="button" aria-label="Favourite current track" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9C.4 8.9 2.2 5 5.8 5c2 0 3.4 1.1 4.2 2.4h4C14.8 6.1 16.2 5 18.2 5c3.6 0 5.4 3.9 3.8 7-2.5 4.4-10 9-10 9z" transform="scale(.92) translate(1 .5)"/></svg></button>
   </div>
-  <p id="fullPreviewNote" class="full-preview-note" hidden>30-second preview via Apple iTunes — not the full song. <a id="fullAppleLink" href="#" target="_blank" rel="noopener">Open in Apple Music</a></p>
+  <p id="fullPreviewNote" class="full-preview-note" hidden><span id="fullPreviewText"></span> <a id="fullAppleLink" href="#" target="_blank" rel="noopener">Open in Apple Music</a></p>
   <div class="full-seek">
     <input id="fullSeek" class="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
     <div class="full-times"><span id="fullCur">0:00</span><span id="fullDur">0:00</span></div>
@@ -306,6 +351,11 @@
 <audio id="audio" preload="metadata"></audio>
 <script src="catalogue.js"></script>
 <script src="csv.js"></script>
+<script src="services/config.js"></script>
+<script src="services/apple.js"></script>
+<script src="services/jamendo.js"></script>
+<script src="services/spotify.js"></script>
+<script src="services/search.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

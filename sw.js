@@ -1,6 +1,6 @@
 "use strict";
 /* SONORA offline app shell. Relative paths only — works from any subpath (e.g. /sonora/). */
-const CACHE = "sonora-shell-v4";
+const CACHE = "sonora-shell-v5";
 const SHELL = [
   "./",
   "./index.html",
@@ -8,6 +8,11 @@ const SHELL = [
   "./app.js",
   "./catalogue.js",
   "./csv.js",
+  "./services/config.js",
+  "./services/apple.js",
+  "./services/jamendo.js",
+  "./services/spotify.js",
+  "./services/search.js",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-192.png",
@@ -35,7 +40,7 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  // Cross-origin (demo audio streams + Apple iTunes API/artwork/previews): network only, never cached.
+  // Cross-origin (demo audio streams + Apple/Jamendo APIs, artwork, previews and full tracks): network only, never cached.
   if (url.origin !== self.location.origin) return;
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {

@@ -339,3 +339,24 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 .full-preview-note{color:var(--muted);font-size:13px;text-align:center;margin:10px 0 0;max-width:340px}
 .full-preview-note a{color:var(--green);font-weight:700}
 .sheet-link{display:flex;align-items:center;text-decoration:none}
+
+/* Master API integration: providers, badges, API settings */
+.segmented.providers{flex-wrap:wrap;border-radius:22px}
+.segmented.providers .segmented-btn{flex:1 1 22%;padding:0 8px;font-size:14px}
+.provider-status{color:var(--muted);font-size:13px;min-height:18px;margin:8px 2px 0}
+.badge.jamendo{background:rgba(255,140,60,.18);color:#ffb27a}
+.badge.spotify{background:rgba(30,215,96,.20);color:#5eeaa0}
+.api-row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;
+  padding:14px 0;border-top:1px solid var(--border)}
+.api-row .chip-btn{flex:none}
+.api-state{color:var(--muted);font-size:13px}
+.api-state.state-connected,.api-state.state-configured{color:var(--green)}
+.api-state.state-not_configured,.api-state.state-backend_required{color:#ffcf6b}
+.api-state.state-error{color:var(--danger)}
+.api-test-result{font-size:13px;margin-top:4px;color:var(--muted)}
+.api-test-result.ok{color:var(--green)}
+.api-test-result.err{color:#ffcf6b}
+.admin-input{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--border);
+  background:rgba(255,255,255,.06);color:var(--text);padding:0 14px;font-size:15px}
+.admin-card code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px;font-size:13px}
+.admin-card a{color:var(--green)}

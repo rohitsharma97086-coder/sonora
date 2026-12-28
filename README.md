@@ -13,6 +13,10 @@ so it works from a GitHub Pages project subpath such as `/sonora/`.
 | `styles.css` | Dark premium design system, iPhone safe-area, responsive layout |
 | `catalogue.js` | Scalable catalogue database: 121 entries across 13 categories, featured playlists |
 | `csv.js` | CSV import/export + validation for licensed-track imports |
+| `services/*.js` | API service layer: config, Apple, Jamendo, Spotify adapter, unified search |
+| `docs/API_SETUP.md` | Provider setup guide (Apple / Jamendo / Spotify / Supabase) |
+| `.env.example` | Future-backend credential names (never commit real secrets) |
+| `supabase/schema.sql` | Optional future sync schema with RLS (not connected) |
 | `app.js` | Player, search/filters, playlists, favourites, admin import UI, persistence, install prompt |
 | `manifest.webmanifest` | PWA manifest (standalone, relative `start_url`/`scope`) |
 | `sw.js` | Service worker — offline app shell (cache-first, versioned) |
@@ -93,12 +97,36 @@ install icon in the address bar).
 
 - Favourites, playlists, volume, shuffle/repeat and the last track + position are stored in
   `localStorage` on the device — no account, no server.
-- To ship an update, bump the cache name in `sw.js` (currently `sonora-shell-v3`) so installed
+- To ship an update, bump the cache name in `sw.js` (currently `sonora-shell-v5`) so installed
   copies pick up the new shell.
 
-## Real Songs — Apple iTunes Search API
+## Music APIs — Apple, Jamendo, Spotify
 
-Search has a **Real Songs (Apple)** mode powered by the public
+SONORA has a vanilla-JS service layer (`services/config.js`, `apple.js`, `jamendo.js`,
+`spotify.js`, `search.js`). Search offers a provider selector — **All / Catalogue / Apple /
+Jamendo** — and All mode merges results with provider badges
+(`SONORA · ▶ Playable`, `Apple · 30s preview`, `Jamendo · Full track`), deduped by
+title+artist preferring full authorized audio over previews. One provider failing never
+breaks the others. Full setup guide: [`docs/API_SETUP.md`](docs/API_SETUP.md).
+
+- **Apple iTunes:** works now, no key — real metadata/artwork + **30-second previews** only.
+- **Jamendo:** full authorized independent tracks. Needs a free Client ID from
+  [developer.jamendo.com](https://developer.jamendo.com/); paste it in
+  **Admin → API Settings** (stored only in your browser). Until then Jamendo shows a setup
+  card and no fake results. Licence/attribution is shown per track.
+- **Spotify:** **backend required.** Spotify OAuth needs a Client Secret, which must never
+  ship in frontend code, and GitHub Pages has no server. Deploy your own small backend
+  (see `.env.example` + `docs/API_SETUP.md`), paste its https URL in Admin → API Settings,
+  and Spotify joins unified search via `{backend}/spotify/search?q=…`. No secret is ever
+  entered into this app, and no Spotify results are faked.
+- **Supabase:** optional future sync schema in `supabase/schema.sql` (RLS included);
+  not connected — the app keeps `localStorage`.
+- Admin → API Settings shows live provider status with **Test connection** buttons that
+  make real requests and report real outcomes.
+
+### Apple iTunes details
+
+Search's Apple mode (and the Home quick chips) is powered by the public
 [Apple iTunes Search API](https://performance-partners.apple.com/search-api)
 (`https://itunes.apple.com/search`, `country=IN`, no API key needed). Home and Search offer
 quick chips (Bollywood, Punjabi, Hindi Romantic, Arijit Singh, Diljit Dosanjh, English Pop,
